@@ -41,8 +41,9 @@ nav.links a:hover::after{width:100%}
 .nav-cta{display:flex;align-items:center;gap:12px}
 .phone-mini{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;color:var(--volt)}
 .burger{display:none;width:44px;height:44px;border:1px solid var(--line);place-items:center}
-.hero{position:relative;min-height:92vh;display:grid;grid-template-columns:1.15fr .85fr;align-items:stretch;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero-copy{padding:80px 0 70px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:3}
+.hero{position:relative;min-height:92vh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:stretch;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero-copy{padding:80px 0 70px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:3;min-width:0}
+.hero-copy .wrap{width:100%;max-width:none;padding-inline:6vw}
 .hero-copy .tagline{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;font-weight:700;letter-spacing:.18em;color:var(--volt);border:1px solid rgba(216,255,62,.35);padding:7px 14px;width:max-content;margin-bottom:26px}
 .hero h1{font-family:'Bebas Neue';font-size:clamp(3.4rem,8.5vw,7rem);line-height:.88;letter-spacing:.01em}
 .hero h1 em{font-style:normal;color:var(--volt)}
