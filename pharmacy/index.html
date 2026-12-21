@@ -246,6 +246,18 @@ html[dir="rtl"] .drawer{transform:translateX(-102%)}
   .mnav .badge{top:0;inset-inline-end:14px}
   .toast{bottom:82px;width:calc(100% - 28px);text-align:center}
 }
+.demo-pill{position:fixed;bottom:18px;left:18px;z-index:96;background:rgba(11,59,58,.9);color:#eaf7f4;font-size:.72rem;font-weight:700;padding:8px 14px;border-radius:999px;letter-spacing:.02em;box-shadow:0 12px 26px -16px rgba(0,0,0,.8);pointer-events:none;display:flex;align-items:center;gap:7px}
+.demo-pill i{width:6px;height:6px;border-radius:50%;background:#5be0a0;display:inline-block}
+.demo-modal{position:fixed;inset:0;background:rgba(11,59,58,.55);backdrop-filter:blur(3px);z-index:130;display:none;place-items:center;padding:20px}
+.demo-modal.on{display:grid}
+.demo-card{background:#fff;border-radius:20px;max-width:420px;width:100%;padding:28px 26px;text-align:center;position:relative;box-shadow:0 30px 70px -40px rgba(0,0,0,.7)}
+.demo-card .ic{width:54px;height:54px;border-radius:50%;background:var(--mint);color:var(--teal-d);display:grid;place-items:center;margin:0 auto 14px;font-size:1.5rem}
+.demo-card h4{font-size:1.15rem;margin-bottom:8px}
+.demo-card p{font-size:.88rem;color:var(--muted);line-height:1.8}
+.demo-card b{color:var(--teal-d)}
+.demo-card .ok{margin-top:18px;background:var(--teal);color:#fff;border-radius:12px;padding:12px 22px;font-weight:800;width:100%}
+.demo-x{position:absolute;top:12px;inset-inline-end:12px;width:32px;height:32px;border-radius:10px;background:var(--mint);display:grid;place-items:center;color:var(--teal-d)}
+@media (max-width:900px){.demo-pill{bottom:80px;left:50%;transform:translateX(-50%);font-size:.68rem}}
 </style>
 </head>
 <body>
@@ -288,7 +300,7 @@ html[dir="rtl"] .drawer{transform:translateX(-102%)}
     <div>
       <span class="eyebrow"><i></i> صيدلية معتمدة · ترخيص وزارة الصحة</span>
       <h1>دواك ووصفتك<br>على باب البيت <span>في ساعة</span></h1>
-      <p>منتجات أصلية من شركات موثوقة، صيدلي بيراجع كل طلب، وتوصيل سريع لكل مناطق القاهرة. ارفع روشتتك وإحنا نجهزهالك.</p>
+      <p>منتجات أصلية من شركات موثوقة، وتوصيل سريع لكل مناطق القاهرة. اطلب من الموقع واستلم في ساعة.</p>
       <div class="hero-cta">
         <a href="#products" class="btn btn-teal">اطلب من المنتجات</a>
         <a href="#rx" class="btn btn-soft">ارفع روشتة</a>
@@ -326,7 +338,7 @@ html[dir="rtl"] .drawer{transform:translateX(-102%)}
       <div>
         <span class="eyebrow"><i></i> الأكثر مبيعاً</span>
         <h2 class="h2">منتجات مختارة بعناية</h2>
-        <p class="lead">كل منتج بيتراجع من الصيدلي قبل التغليف. الأسعار شاملة الضريبة.</p>
+        <p class="lead">الأسعار شاملة الضريبة، والتوصيل مجاني للطلبات فوق 250 ج.م.</p>
       </div>
       <a href="#rx" class="btn btn-soft">عندك روشتة؟ ابعتها</a>
     </div>
@@ -348,19 +360,19 @@ html[dir="rtl"] .drawer{transform:translateX(-102%)}
       <div>
         <span class="eyebrow"><i></i> خدمة الروشتة</span>
         <h2 class="h2">ارفع روشتتك وإحنا نجهزهالك</h2>
-        <p class="lead">اكتب بياناتك وابعت صورة الروشتة على واتساب. الصيدلي بيراجعها، بيأكد التوفر والسعر، ويبعتلك تأكيد قبل الخروج للتوصيل.</p>
+        <p class="lead">اكتب بياناتك وسيبهالنا. في النسخة الحقيقية من الموقع، الطلب بيوصل على واتساب صاحب الصيدلية مع صورة الروشتة، وهو اللي بيأكد التوفر والسعر.</p>
         <div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap">
-          <a href="https://wa.me/201067763081?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B1%D9%81%D8%B9%20%D8%B1%D9%88%D8%B4%D8%AA%D8%A9" target="_blank" rel="noopener" class="btn btn-teal" style="background:#25d366;color:#06331b">
+          <button type="button" class="btn btn-teal" data-demo style="background:#25d366;color:#06331b">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1a11 11 0 0 1-5.6-4.9c-.4-.7-.8-1.6-.8-2.3 0-.7.4-1.3.8-1.7.2-.2.4-.3.6-.3h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.5l-.4.5c-.1.2-.3.3-.1.6a7 7 0 0 0 3.2 2.7c.3.1.4.1.6-.1l.7-.8c.2-.2.3-.2.5-.1l1.7.8c.2.1.4.2.4.3.1.2.1.6-.1 1.1Z"/></svg>
-            ابعت الروشتة على واتساب
-          </a>
+            ابعت الروشتة (نموذج)
+          </button>
           <a href="tel:01067763081" class="btn btn-soft">كلم الصيدلي</a>
         </div>
       </div>
       <div class="rx-form">
         <div id="rxWrap">
-          <h3>طلب تجهيز روشتة</h3>
-          <p class="s">هنكلمك في خلال 10 دقايق لتأكيد التفاصيل.</p>
+          <h3>طلب تجهيز روشتة (نموذج)</h3>
+          <p class="s">فورم تجريبي — البيانات مش بتتبعت لأي حد.</p>
           <form id="rxForm">
             <div class="fld"><label>الاسم</label><input required id="rxName" placeholder="اسمك"></div>
             <div class="fld"><label>الموبايل</label><input required id="rxPhone" inputmode="tel" placeholder="01xxxxxxxxx"></div>
@@ -376,7 +388,7 @@ html[dir="rtl"] .drawer{transform:translateX(-102%)}
           <div class="tick">✓</div>
           <h4>استلمنا طلبك يا <span id="rxDoneName"></span></h4>
           <p id="rxDoneInfo"></p>
-          <a id="rxWa" href="#" target="_blank" rel="noopener">كمّل على واتساب وابعت صورة الروشتة ←</a>
+          <a id="rxWa" href="#" target="_blank" rel="noopener">في النسخة الحقيقية بيتبعت على واتساب صاحب الصيدلية</a>
         </div>
       </div>
     </div>
@@ -390,8 +402,8 @@ html[dir="rtl"] .drawer{transform:translateX(-102%)}
     <div class="svc">
       <div class="svc-card">
         <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v12"/><path d="M8 21h8M9 9h6M9 13h4"/></svg></div>
-        <h4>استشارة دواء مجانية</h4>
-        <p>الصيدلي بيشرح لك الجرعة والتداخلات الدوائية قبل ما تشتري.</p>
+        <h4>استشارة دواء</h4>
+        <p>فريق الصيدلية بيشرح الجرعة والتداخلات الدوائية قبل الشراء (في النسخة الحقيقية).</p>
       </div>
       <div class="svc-card">
         <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h4l2-4 3 8 2-4h7"/></svg></div>
@@ -453,7 +465,7 @@ html[dir="rtl"] .drawer{transform:translateX(-102%)}
     <div class="faq">
       <div class="q"><button>إزاي أتأكد إن المنتج أصلي؟<span class="plus">+</span></button><div class="a"><p>كل منتج بييجي من الموزع المعتمد ومختوم، وبنبعتلك صورة العلبة والتاريخ قبل التغليف لو طلبت.</p></div></div>
       <div class="q"><button>بتوصلوا لإيه؟<span class="plus">+</span></button><div class="a"><p>مدينة نصر، مصر الجديدة، المعادي، التجمع الخامس، وسط البلد، والمهندسين. التوصيل خلال 60 دقيقة ومجاناً فوق 250 ج.م.</p></div></div>
-      <div class="q"><button>الأدوية اللي بتحتاج روشتة؟<span class="plus">+</span></button><div class="a"><p>بنطلب صورة الروشتة، والصيدلي بيراجعها قبل الصرف. الأدوية الجدولة بتتصرف في الفرع بس مع بطاقة الهوية.</p></div></div>
+      <div class="q"><button>الأدوية اللي بتحتاج روشتة؟<span class="plus">+</span></button><div class="a"><p>في النسخة الحقيقية من الموقع، صورة الروشتة بتتبعت لصاحب الصيدلية على واتساب وهو اللي بيراجعها قبل الصرف. الأدوية الجدولة بتتصرف في الفرع بس مع بطاقة الهوية.</p></div></div>
       <div class="q"><button>الدفع إزاي؟<span class="plus">+</span></button><div class="a"><p>كاش عند الاستلام، فيزا/ماستر كارد على الموبايل، أو محفظة إلكترونية (فودافون كاش / إنستاباي).</p></div></div>
     </div>
 
@@ -537,6 +549,18 @@ html[dir="rtl"] .drawer{transform:translateX(-102%)}
   <button data-open-cart><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6h15l-1.7 9H7.3L6 6Z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>السلة<span class="badge" id="mCount">0</span></button>
 </nav>
 <div class="toast" id="toast">تم</div>
+
+<div class="demo-pill"><i></i> نموذج استرشادي · ويب تك</div>
+<div class="demo-modal" id="demoModal">
+  <div class="demo-card">
+    <button class="demo-x" data-demo-close aria-label="إغلاق">✕</button>
+    <div class="ic">✓</div>
+    <h4>ده نموذج استرشادي</h4>
+    <p>الموقع ده نموذج من <b>ويب تك</b> للعرض فقط — مفيش أي بيانات بتتبعت أو بتتسجل هنا.<br>في النسخة الحقيقية، الطلب بيوصل على واتساب صاحب الصيدلية مباشرة.</p>
+    <button class="ok" data-demo-close>تمام</button>
+  </div>
+</div>
+
 
 <script>
 const $ = s => document.querySelector(s);
@@ -646,9 +670,7 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape' && open) histo
 $('#checkout').addEventListener('click', () => {
   if(!cart.length) return;
   const lines = cart.map((c,i) => `${i+1}. ${c.n} × ${c.qty} = ${c.p*c.qty} ج.م`).join('\n');
-  const msg = `طلب من صيدلية الحياة 💚\n\n${lines}\n\nالإجمالي: ${sum() + fee()} ج.م\n${fee() ? 'التوصيل: ' + fee() + ' ج.م' : 'التوصيل: مجاني'}\n\nالاسم: \nالعنوان: \nطريقة الدفع: كاش / محفظة`;
-  window.open('https://wa.me/201067763081?text=' + encodeURIComponent(msg), '_blank');
-  toast('فاتح واتساب لتأكيد الطلب');
+  showDemo();
 });
 
 /* rx form */
@@ -659,11 +681,7 @@ $('#rxForm').addEventListener('submit', e => {
   const info = `${$('#rxArea').value} · ${$('#rxMode').value}`;
   $('#rxDoneName').textContent = n;
   $('#rxDoneInfo').textContent = info + ($('#rxNote').value ? ' · ' + $('#rxNote').value : '');
-  const msg = `طلب تجهيز روشتة — صيدلية الحياة\nالاسم: ${n}\nالموبايل: ${ph}\n${info}\n${$('#rxNote').value ? 'الملاحظات: ' + $('#rxNote').value : ''}\n\nهبعت صورة الروشتة بعد الرسالة.`;
-  $('#rxWa').href = 'https://wa.me/201067763081?text=' + encodeURIComponent(msg);
-  $('#rxWrap').style.display = 'none';
-  $('#rxDone').classList.add('show');
-  toast('استلمنا طلبك');
+  showDemo();
 });
 
 /* faq + burger */
@@ -686,6 +704,16 @@ $('#burger').addEventListener('click', () => {
 document.addEventListener('keydown', e => {
   if((e.ctrlKey || e.metaKey) && ['c','u','s','p'].includes(e.key.toLowerCase())) e.preventDefault();
 });
+
+/* demo mode: nothing is sent */
+const demoModal = document.getElementById('demoModal');
+let demoOpen = false;
+function showDemo(){ demoModal.classList.add('on'); demoOpen = true; history.pushState({demo:1},''); }
+function hideDemo(){ demoModal.classList.remove('on'); demoOpen = false; }
+demoModal.addEventListener('click', e => { if(e.target === demoModal || e.target.closest('[data-demo-close]')){ if(history.state && history.state.demo) history.back(); else hideDemo(); } });
+document.addEventListener('click', e => { if(e.target.closest('[data-demo]')){ e.preventDefault(); showDemo(); } });
+window.addEventListener('popstate', () => { if(demoOpen) hideDemo(); });
+
 paint();
 </script>
 </body>
