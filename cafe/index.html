@@ -332,6 +332,18 @@ footer{background:var(--espresso);color:rgba(247,240,230,.72);padding:64px 0 26p
   .hero h1{font-size:2.15rem}
   .stat b{font-size:1.55rem}
 }
+.demo-pill{position:fixed;bottom:18px;left:18px;z-index:96;background:rgba(43,26,18,.9);color:#f7f0e6;font-size:.72rem;font-weight:700;padding:8px 14px;border-radius:999px;box-shadow:0 12px 26px -16px rgba(0,0,0,.8);pointer-events:none;display:flex;align-items:center;gap:7px}
+.demo-pill i{width:6px;height:6px;border-radius:50%;background:#c9a063;display:inline-block}
+.demo-modal{position:fixed;inset:0;background:rgba(24,14,9,.6);backdrop-filter:blur(3px);z-index:130;display:none;place-items:center;padding:20px}
+.demo-modal.on{display:grid}
+.demo-card{background:var(--cream);border-radius:20px;max-width:420px;width:100%;padding:28px 26px;text-align:center;position:relative;box-shadow:0 30px 70px -40px rgba(0,0,0,.7)}
+.demo-card .ic{width:54px;height:54px;border-radius:50%;background:#fff;color:var(--terra);display:grid;place-items:center;margin:0 auto 14px;font-size:1.5rem}
+.demo-card h4{font-size:1.2rem;margin-bottom:8px;font-family:'Amiri',serif}
+.demo-card p{font-size:.9rem;color:var(--muted);line-height:1.85}
+.demo-card b{color:var(--brown)}
+.demo-card .ok{margin-top:18px;background:var(--espresso);color:var(--cream);border-radius:12px;padding:12px 22px;font-weight:800;width:100%}
+.demo-x{position:absolute;top:12px;inset-inline-end:12px;width:32px;height:32px;border-radius:10px;background:#fff;display:grid;place-items:center;color:var(--brown)}
+@media (max-width:900px){.demo-pill{bottom:80px;left:50%;transform:translateX(-50%);font-size:.68rem}}
 </style>
 </head>
 <body>
@@ -677,6 +689,18 @@ footer{background:var(--espresso);color:rgba(247,240,230,.72);padding:64px 0 26p
 <div class="lightbox" id="lb"><button class="lb-close" aria-label="إغلاق">✕</button><img id="lbImg" src="" alt=""></div>
 <div class="toast" id="toast">تمت الإضافة للسلة</div>
 
+<div class="demo-pill"><i></i> نموذج استرشادي · ويب تك</div>
+<div class="demo-modal" id="demoModal">
+  <div class="demo-card">
+    <button class="demo-x" data-demo-close aria-label="إغلاق">✕</button>
+    <div class="ic">✓</div>
+    <h4>ده نموذج استرشادي</h4>
+    <p>الموقع ده نموذج من <b>ويب تك</b> للعرض فقط — مفيش أي بيانات بتتبعت أو بتتسجل هنا.<br>في النسخة الحقيقية، الحجز والطلب بيوصلوا على واتساب صاحب الكافيه مباشرة.</p>
+    <button class="ok" data-demo-close>تمام</button>
+  </div>
+</div>
+
+
 <nav class="mnav">
   <a href="#menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16M4 12h16M4 18h10"/></svg>المنيو</a>
   <a href="#reserve"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>حجز</a>
@@ -847,9 +871,7 @@ $$('.opt').forEach(b => b.addEventListener('click', () => {
 $('#checkout').addEventListener('click', () => {
   if(!cart.length) return;
   const lines = cart.map((c,i)=>`${i+1}. ${c.n} × ${c.qty} = ${c.p*c.qty} ج.م`).join('\n');
-  const msg = `طلب من قهوة وحكاية ☕\n\n${lines}\n\nالإجمالي الفرعي: ${subTotal()} ج.م\n${mode === 'delivery' ? 'التوصيل: ' + (fee() ? fee() + ' ج.م' : 'مجاني') : 'استلام من الفرع'}\nالإجمالي: ${subTotal()+fee()} ج.م\n\nالاسم: \nالعنوان (لو توصيل): `;
-  window.open('https://wa.me/201067763081?text=' + encodeURIComponent(msg), '_blank');
-  toast('فاتح واتساب لتأكيد الطلب');
+  showDemo();
 });
 
 /* ---------- reservation ---------- */
@@ -862,14 +884,7 @@ $('#resForm').addEventListener('submit', e => {
   const name = $('#rName').value.trim();
   const phone = $('#rPhone').value.trim();
   if(!name || phone.length < 8){ toast('اكتب الاسم ورقم موبايل صح'); return; }
-  const details = `${$('#rDate').value} · ${$('#rTime').value} · ${$('#rGuests').value} أفراد · ${$('#rArea').value}`;
-  $('#okName').textContent = name;
-  $('#okDetails').textContent = details;
-  const msg = `حجز طاولة في قهوة وحكاية ☕\nالاسم: ${name}\nالموبايل: ${phone}\n${details}`;
-  $('#okWa').href = 'https://wa.me/201067763081?text=' + encodeURIComponent(msg);
-  $('#resFormWrap').style.display = 'none';
-  $('#resOk').classList.add('show');
-  toast('الحجز اتسجل');
+  showDemo();
 });
 
 /* ---------- lightbox ---------- */
@@ -892,6 +907,15 @@ $('.mnav').addEventListener('click', e => {
   $$('.mnav a,.mnav button').forEach(x => x.classList.remove('active'));
   const t = e.target.closest('a,button'); if(t) t.classList.add('active');
 });
+
+
+/* demo mode: nothing is sent */
+const demoModal = document.getElementById('demoModal');
+let demoOpen = false;
+function showDemo(){ demoModal.classList.add('on'); demoOpen = true; history.pushState({demo:1},''); }
+function hideDemo(){ demoModal.classList.remove('on'); demoOpen = false; }
+demoModal.addEventListener('click', e => { if(e.target === demoModal || e.target.closest('[data-demo-close]')){ if(history.state && history.state.demo) history.back(); else hideDemo(); } });
+document.addEventListener('click', e => { if(e.target.closest('[data-demo]')){ e.preventDefault(); showDemo(); } });
 
 /* ---------- copy protection ---------- */
 ['contextmenu','selectstart','dragstart'].forEach(ev => document.addEventListener(ev, e => e.preventDefault()));
