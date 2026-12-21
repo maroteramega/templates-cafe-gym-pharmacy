@@ -208,6 +208,18 @@ footer a:hover{color:var(--volt)}
   .mnav .primary{background:var(--volt);color:#0a0a0a}
   .toast{bottom:84px;width:calc(100% - 32px);text-align:center}
 }
+.demo-pill{position:fixed;bottom:18px;left:18px;z-index:96;background:rgba(10,10,10,.9);color:#f4f4f2;font-size:.72rem;font-weight:700;padding:8px 14px;border-radius:4px;letter-spacing:.02em;border:1px solid #2a2d33;pointer-events:none;display:flex;align-items:center;gap:7px}
+.demo-pill i{width:6px;height:6px;border-radius:50%;background:var(--volt);display:inline-block}
+.demo-modal{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(3px);z-index:130;display:none;place-items:center;padding:20px}
+.demo-modal.on{display:grid}
+.demo-card{background:#111214;border:1px solid #2a2d33;max-width:420px;width:100%;padding:30px 26px;text-align:center;position:relative}
+.demo-card .ic{width:54px;height:54px;border:2px solid var(--volt);color:var(--volt);display:grid;place-items:center;margin:0 auto 14px;font-size:1.4rem;border-radius:50%}
+.demo-card h4{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:.05em;margin-bottom:8px}
+.demo-card p{font-size:.9rem;color:var(--gray);line-height:1.85}
+.demo-card b{color:var(--volt)}
+.demo-card .ok{margin-top:18px;background:var(--volt);color:#0a0a0a;padding:13px 22px;font-weight:900;width:100%}
+.demo-x{position:absolute;top:10px;inset-inline-end:10px;width:32px;height:32px;border:1px solid #2a2d33;display:grid;place-items:center;color:#c8ccd2}
+@media (max-width:900px){.demo-pill{bottom:78px;left:50%;transform:translateX(-50%);font-size:.66rem}}
 </style>
 </head>
 <body>
@@ -512,6 +524,18 @@ footer a:hover{color:var(--volt)}
 </nav>
 <div class="toast" id="toast">تم</div>
 
+<div class="demo-pill"><i></i> نموذج استرشادي · ويب تك</div>
+<div class="demo-modal" id="demoModal">
+  <div class="demo-card">
+    <button class="demo-x" data-demo-close aria-label="إغلاق">✕</button>
+    <div class="ic">✓</div>
+    <h4>نموذج استرشادي</h4>
+    <p>الموقع ده نموذج من <b>ويب تك</b> للعرض فقط — مفيش أي بيانات بتتبعت أو بتتسجل هنا.<br>في النسخة الحقيقية، الحجز بيوصل على واتساب صاحب الجيم مباشرة.</p>
+    <button class="ok" data-demo-close>تمام</button>
+  </div>
+</div>
+
+
 <script>
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -588,14 +612,7 @@ $('#trialForm').addEventListener('submit', e => {
   e.preventDefault();
   const n = $('#tName').value.trim(), ph = $('#tPhone').value.trim();
   if(!n || ph.length < 8){ toast('اكتب الاسم والموبايل صح'); return; }
-  const info = `${$('#tDay').value} · ${$('#tTime').value} · الهدف: ${goal}`;
-  $('#doneName').textContent = n;
-  $('#doneInfo').textContent = info;
-  const msg = `حجز حصة تجريبية في TITAN GYM\nالاسم: ${n}\nالموبايل: ${ph}\n${info}\n${$('#tNote').value ? 'ملاحظات: ' + $('#tNote').value : ''}`;
-  $('#doneWa').href = 'https://wa.me/201067763081?text=' + encodeURIComponent(msg);
-  $('#trialWrap').style.display = 'none';
-  $('#trialDone').classList.add('show');
-  toast('تم حجز الحصة');
+  showDemo();
 });
 
 /* faq */
@@ -611,6 +628,15 @@ $('#burger').addEventListener('click', () => {
   n.style.cssText = 'display:flex;position:fixed;inset:70px 0 auto 0;background:#0a0a0a;flex-direction:column;padding:26px;gap:18px;z-index:65;border-bottom:1px solid #2a2d33';
   n.addEventListener('click', () => n.removeAttribute('style'), {once:true});
 });
+
+
+/* demo mode: nothing is sent */
+const demoModal = document.getElementById('demoModal');
+let demoOpen = false;
+function showDemo(){ demoModal.classList.add('on'); demoOpen = true; history.pushState({demo:1},''); }
+function hideDemo(){ demoModal.classList.remove('on'); demoOpen = false; }
+demoModal.addEventListener('click', e => { if(e.target === demoModal || e.target.closest('[data-demo-close]')){ if(history.state && history.state.demo) history.back(); else hideDemo(); } });
+document.addEventListener('click', e => { if(e.target.closest('[data-demo]')){ e.preventDefault(); showDemo(); } });
 
 /* copy protection */
 ['contextmenu','selectstart','dragstart'].forEach(ev => document.addEventListener(ev, e => e.preventDefault()));
